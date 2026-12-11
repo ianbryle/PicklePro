@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PICKLEPRO | Play Better. Hit Harder.</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              lime: '#84cc16',
+              limeBright: '#a3e635',
+              limeHover: '#65a30d',
+              charcoal: '#111827',
+              surface: '#f4f6f8',
+            }
+          },
+          boxShadow: {
+            'card': '0 2px 10px -2px rgba(17, 24, 39, 0.06), 0 1px 3px 0 rgba(17, 24, 39, 0.04)',
+            'card-hover': '0 10px 25px -5px rgba(17, 24, 39, 0.1), 0 4px 10px -2px rgba(17, 24, 39, 0.05)',
+            'pill': '0 2px 0 0 #111827',
+            'btn': '0 3px 0 0 #111827',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Tactile Neo-Sport Bento Aesthetics + Soft-Blurred Pickleball Court Background */
+    body {
+      background-color: #111827;
+      color: #111827;
+      position: relative;
+    }
+
+    /* Fixed Court Photo Background with Gentle Blur */
+    .pickle-court-bg {
+      position: fixed;
+      inset: -14px;
+      z-index: -1;
+      pointer-events: none;
+      background-image: url('court.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(4px) saturate(1.06);
+      transform: scale(1.03);
+    }
+
+    /* Subtle Dark/Light Tint Overlay so Court Depth Stays Visible & Cards Pop */
+    .pickle-court-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(17, 24, 39, 0.22) 0%,
+        rgba(17, 24, 39, 0.32) 100%
+      );
+    }
+
+    .bento-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(4px);
+      border: 2px solid #111827;
+      border-radius: 1rem;
+      box-shadow: 0 4px 0 0 rgba(17, 24, 39, 0.14);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .bento-card:hover {
+      box-shadow: 0 8px 20px -4px rgba(17, 24, 39, 0.18);
+    }
+    .pill-header {
+      background: linear-gradient(135deg, #6EE755 0%, #5CE63E 100%);
+      border: 2px solid #111827;
+      border-radius: 9999px;
+      box-shadow: 0 2px 0 0 #111827;
+    }
+    .btn-lime {
+      background: linear-gradient(180deg, #6EE755 0%, #5CE63E 100%);
+      border: 2px solid #111827;
+      box-shadow: 0 3px 0 0 #111827;
+      transition: all 0.14s ease;
+    }
+    .btn-lime:hover {
+      background: linear-gradient(180deg, #86efac 0%, #6EE755 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 0 #111827;
+    }
+    .btn-lime:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 #111827;
+    }
+    .highlight-pulse {
+      animation: cardHighlight 1.4s ease-out;
+    }
+    @keyframes cardHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(92, 230, 62, 0.8); border-color: #15803d; }
+      50% { box-shadow: 0 0 0 8px rgba(92, 230, 62, 0.25); border-color: #15803d; }
+      100% { box-shadow: 0 4px 0 0 rgba(17, 24, 39, 0.08); border-color: #111827; }
+    }
+    /* Custom Radio Button */
+    input[type="radio"].pickle-radio {
+      accent-color: #16a34a;
+      width: 1.1rem;
+      height: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Sliding Active Pill Indicator */
+    #nav-indicator {
+      background: linear-gradient(135deg, #6EE755 0%, #5CE63E 100%);
+      border: 2px solid #111827;
+      box-shadow: 0 2px 0 0 #111827;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1), height 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Multi-Page Directional Transition Animations */
+    .page-view {
+      will-change: transform, opacity;
+    }
+    .page-enter-right {
+      animation: pageEnterRight 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-enter-left {
+      animation: pageEnterLeft 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-exit-left {
+      animation: pageExitLeft 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+    .page-exit-right {
+      animation: pageExitRight 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    @keyframes pageEnterRight {
+      0% {
+        opacity: 0;
+        transform: translateX(34px) translateY(10px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1);
+      }
+    }
+    @keyframes pageEnterLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-34px) translateY(10px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1);
+      }
+    }
+    @keyframes pageExitLeft {
+      0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-24px) scale(0.99);
+      }
+    }
+    @keyframes pageExitRight {
+      0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(24px) scale(0.99);
+      }
+    }
+
+    /* Staggered Card Reveal inside Active View */
+    .stagger-item {
+      opacity: 0;
+      animation: cardRevealUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes cardRevealUp {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Nav Button Click Ripple */
+    .nav-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.12s ease, color 0.2s ease;
+    }
+    .nav-btn:active {
+      transform: scale(0.94);
+    }
+    .nav-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      background: rgba(17, 24, 39, 0.16);
+      transform: scale(0);
+      animation: rippleAnim 0.48s linear;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to {
+        transform: scale(3.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#6EE755] selection:text-gray-900 overflow-x-hidden">
+
+  <!-- PICKLEBALL COURT BACKGROUND (GENTLE BLUR) -->
+  <div class="pickle-court-bg" aria-hidden="true"></div>
+  <div class="pickle-court-overlay" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Container -->
+  <div class="w-full max-w-[1320px] mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-8 flex-1 flex flex-col gap-4 sm:gap-5">
+
+    <!-- 1. HEADER / NAVBAR -->
+    <header class="bg-white/95 backdrop-blur-xs border-2 border-gray-900 rounded-2xl px-4 sm:px-6 py-3 shadow-sm sticky top-2 z-40">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        
+        <!-- Left: Custom SVG Pickleball Logo + Wordmark + Tagline -->
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none text-left cursor-pointer">
+          <div class="relative w-12 h-11 sm:w-14 sm:h-12 flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+            <svg viewBox="0 0 84 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <path d="M4 26L25 18L22 23L4 26Z" fill="#5CE63E" stroke="#111827" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M2 39L23 30L21 35L2 39Z" fill="#6EE755" stroke="#111827" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M6 50L28 43L26 48L6 50Z" fill="#22c55e" stroke="#111827" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="52" cy="32" r="23" fill="#FACC15" stroke="#111827" stroke-width="3"/>
+              <path d="M67 16C73 23 73 39 64 48C56 55 43 55 36 49C45 52 57 49 63 41C69 33 69 22 67 16Z" fill="#EAB308"/>
+              <circle cx="52" cy="18" r="2.4" fill="#111827"/>
+              <circle cx="42" cy="24" r="2.4" fill="#111827"/>
+              <circle cx="62" cy="24" r="2.4" fill="#111827"/>
+              <circle cx="52" cy="31" r="2.6" fill="#111827"/>
+              <circle cx="39" cy="35" r="2.3" fill="#111827"/>
+              <circle cx="65" cy="35" r="2.3" fill="#111827"/>
+              <circle cx="46" cy="43" r="2.3" fill="#111827"/>
+              <circle cx="58" cy="43" r="2.3" fill="#111827"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="font-display font-extrabold italic text-2xl sm:text-3xl tracking-tight leading-none">
+              <span class="text-gray-900">PICKLE</span><span class="text-[#5CE63E] drop-shadow-[0_1px_0_rgba(17,24,39,0.95)]">PRO</span>
+            </div>
+            <span class="text-[11px] sm:text-xs font-bold italic text-gray-700 tracking-wide mt-0.5">
+              Play Better. Hit Harder.
+            </span>
+          </div>
+        </button>
+
+        <!-- Center: Navigation Pill Buttons with Sliding Indicator -->
+        <nav aria-label="Primary Navigation" class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-center pt-2 lg:pt-0 border-t lg:border-t-0 border-gray-100">
+          <div id="nav-pill-group" class="relative inline-flex flex-wrap justify-center items-center gap-1 sm:gap-1.5 p-1 rounded-2xl bg-gray-100/80 border border-gray-200">
+            <div id="nav-indicator" aria-hidden="true" class="absolute top-1 left-1 rounded-xl pointer-events-none z-0"></div>
+
+            <button type="button" data-page="home" onclick="handleNavButtonClick(event, 'home')"
+              class="nav-btn relative z-10 px-3.5 sm:px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm text-gray-900 select-none cursor-pointer">
+              Home
+            </button>
+            <button type="button" data-page="shop" onclick="handleNavButtonClick(event, 'shop')"
+              class="nav-btn relative z-10 px-3.5 sm:px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm text-gray-700 hover:text-gray-900 select-none cursor-pointer">
+              Shop
+            </button>
+            <button type="button" data-page="orders" onclick="handleNavButtonClick(event, 'orders')"
+              class="nav-btn relative z-10 px-3.5 sm:px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm text-gray-700 hover:text-gray-900 select-none cursor-pointer inline-flex items-center gap-1.5">
+              <span>Orders</span>
+              <span id="nav-orders-badge" class="min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full bg-gray-900 text-[#6EE755] text-[10px] font-extrabold leading-none">1</span>
+            </button>
+            <button type="button" data-page="about" onclick="handleNavButtonClick(event, 'about')"
+              class="nav-btn relative z-10 px-3.5 sm:px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm text-gray-700 hover:text-gray-900 select-none cursor-pointer">
+              About
+            </button>
+            <button type="button" data-page="contact" onclick="handleNavButtonClick(event, 'contact')"
+              class="nav-btn relative z-10 px-3.5 sm:px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm text-gray-700 hover:text-gray-900 select-none cursor-pointer">
+              Contact
+            </button>
+          </div>
+        </nav>
+
+        <!-- Right: Interactive Search Bar + Cart Icon with Red Badge -->
+        <div class="order-2 lg:order-3 flex items-center gap-2 sm:gap-3">
+          <div class="relative flex items-center">
+            <input
+              id="product-search-input"
+              type="text"
+              placeholder="Search paddles, balls..."
+              oninput="handleSearch(this.value)"
+              class="w-32 sm:w-44 focus:w-48 sm:focus:w-56 transition-all duration-200 pl-3 pr-8 py-1.5 text-sm font-medium bg-gray-50 border-2 border-gray-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6EE755]"
+            />
+            <button
+              type="button"
+              aria-label="Search Products"
+              onclick="document.getElementById('product-search-input').focus()"
+              class="absolute right-2 text-gray-900 hover:text-green-600 transition-colors cursor-pointer">
+              <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+              </svg>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="jumpToCart()"
+            aria-label="View Shopping Cart"
+            class="relative p-2 rounded-xl border-2 border-gray-900 bg-white hover:bg-[#6EE755]/25 active:translate-y-0.5 transition-all cursor-pointer">
+            <svg class="w-6 h-6 text-gray-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span
+              id="header-cart-badge"
+              class="absolute -top-2 -right-2 min-w-[22px] h-[22px] px-1 flex items-center justify-center rounded-full bg-red-600 text-white text-xs font-extrabold border-2 border-gray-900 shadow-sm transition-transform">
+              1
+            </span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- MULTI-PAGE VIEW CONTAINER                                 -->
+    <!-- ========================================================= -->
+    <main id="page-viewport" class="relative flex-1 flex flex-col">
+
+      <!-- VIEW 1: HOME PAGE -->
+      <div id="view-home" class="page-view flex flex-col gap-4 sm:gap-5">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+
+          <!-- LEFT COLUMN: Hero Banner Card -->
+          <div id="hero-section" class="lg:col-span-6 bento-card stagger-item relative overflow-hidden p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 bg-white" style="animation-delay: 0.04s;">
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+              <div class="absolute -right-12 top-6 w-80 h-14 bg-gradient-to-r from-[#6EE755]/25 to-[#5CE63E]/60 -rotate-[28deg] rounded-full"></div>
+              <div class="absolute right-8 bottom-4 w-64 h-8 bg-gradient-to-r from-[#5CE63E]/20 to-[#6EE755]/45 -rotate-[28deg] rounded-full"></div>
+            </div>
+
+            <div class="relative z-10 flex flex-col items-start text-left max-w-xs sm:max-w-[54%]">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#6EE755]/25 text-gray-900 border border-gray-900 mb-3">
+                <span class="w-2 h-2 rounded-full bg-[#5CE63E] animate-pulse"></span> Pro Carbon Series
+              </span>
+              <h1 class="font-display font-extrabold italic text-4xl sm:text-[42px] text-gray-900 leading-[1.06] tracking-tight">
+                Pickleball<br/>Paddles
+              </h1>
+              <p class="font-display italic font-bold text-lg sm:text-xl text-gray-700 mt-2 mb-6">
+                For Every Player.
+              </p>
+              <button
+                type="button"
+                onclick="navigateTo('shop')"
+                class="btn-lime px-6 py-3 rounded-xl font-display font-extrabold text-base sm:text-lg text-gray-900 inline-flex items-center gap-2 cursor-pointer">
+                <span>Shop Now</span>
+                <span aria-hidden="true" class="text-xl leading-none">→</span>
+              </button>
+            </div>
+
+            <div class="relative z-10 w-full sm:w-[46%] flex items-center justify-center">
+              <div class="relative w-56 sm:w-64 h-56 sm:h-64 rounded-2xl overflow-hidden bg-white flex items-center justify-center border-2 border-gray-900 shadow-sm">
+                <img
+                  src="pro.png"
+                  alt="Player holding a carbon pickleball paddle on court"
+                  onerror="this.src='https://placehold.co/400x400/ffffff/111827?text=PICKLEPRO+Court'"
+                  class="w-full h-full object-cover object-top transform hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: "Our Products" Card -->
+          <div id="products-section" class="lg:col-span-6 bento-card stagger-item p-5 sm:p-6 flex flex-col justify-between" style="animation-delay: 0.1s;">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="pill-header px-5 py-1.5 inline-flex items-center gap-2">
+                <h2 class="font-display font-extrabold text-base sm:text-lg text-gray-900 tracking-tight">
+                  Our Products
+                </h2>
+              </div>
+              <button type="button" onclick="navigateTo('shop')" class="text-xs font-extrabold text-gray-700 hover:text-green-700 underline underline-offset-2 cursor-pointer">
+                View Full Catalog →
+              </button>
+            </div>
+
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 flex-1"></div>
+          </div>
+
+        </section>
+
+        <!-- Lower 3-Column Bento Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+
+          <!-- COLUMN 1: SHOPPING CART CARD -->
+          <div id="cart-section" class="lg:col-span-4 bento-card stagger-item p-5 sm:p-6 flex flex-col justify-between" style="animation-delay: 0.16s;">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="pill-header px-5 py-1.5 inline-flex items-center gap-2">
+                  <h2 class="font-display font-extrabold text-base sm:text-lg text-gray-900 tracking-tight">
+                    Shopping Cart
+                  </h2>
+                </div>
+                <span id="cart-item-summary" class="text-xs font-bold text-gray-500">1 item</span>
+              </div>
+
+              <div id="cart-items-container" class="flex flex-col gap-3 max-h-[260px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="mt-5 pt-3 border-t-2 border-gray-900">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-display font-extrabold text-lg text-gray-900">Total:</span>
+                <span id="cart-total-amount" class="font-display font-extrabold text-2xl text-green-600 tracking-tight">
+                  ₱15,000
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onclick="focusCheckout()"
+                class="btn-lime w-full py-3 px-5 rounded-xl font-display font-extrabold text-base sm:text-lg text-gray-900 flex items-center justify-center gap-2 cursor-pointer">
+                <span>Checkout</span>
+                <span aria-hidden="true" class="text-xl leading-none">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: ENHANCED CHECKOUT CARD -->
+          <div id="checkout-section" class="lg:col-span-5 bento-card stagger-item p-5 sm:p-6 flex flex-col justify-between" style="animation-delay: 0.22s;">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="pill-header px-5 py-1.5 inline-flex items-center gap-2">
+                  <h2 class="font-display font-extrabold text-base sm:text-lg text-gray-900 tracking-tight">
+                    Checkout
+                  </h2>
+                </div>
+                <button type="button" onclick="navigateTo('orders')" class="text-xs font-extrabold text-green-700 hover:text-gray-900 underline underline-offset-2 cursor-pointer">
+                  Track Orders →
+                </button>
+              </div>
+
+              <form id="checkout-form" onsubmit="handlePlaceOrder(event)" class="flex flex-col gap-3" novalidate>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-3.5 flex items-center text-gray-900 pointer-events-none">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                  <input
+                    id="checkout-name"
+                    type="text"
+                    required
+                    placeholder="Full Name"
+                    class="w-full pl-10 pr-3.5 py-2.5 text-sm font-semibold text-gray-900 placeholder-gray-500 bg-gray-50 border-2 border-gray-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6EE755] transition-all"
+                  />
+                </div>
+
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-3.5 flex items-center text-gray-900 pointer-events-none">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                    </svg>
+                  </span>
+                  <input
+                    id="checkout-phone"
+                    type="tel"
+                    required
+                    placeholder="Phone Number (e.g., 0917 123 4567)"
+                    class="w-full pl-10 pr-3.5 py-2.5 text-sm font-semibold text-gray-900 placeholder-gray-500 bg-gray-50 border-2 border-gray-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6EE755] transition-all"
+                  />
+                </div>
+
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-3.5 flex items-center text-gray-900 pointer-events-none">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                  <input
+                    id="checkout-address"
+                    type="text"
+                    required
+                    placeholder="Delivery Address"
+                    class="w-full pl-10 pr-3.5 py-2.5 text-sm font-semibold text-gray-900 placeholder-gray-500 bg-gray-50 border-2 border-gray-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6EE755] transition-all"
+                  />
+                </div>
+
+                <div class="pt-1">
+                  <p class="text-sm font-extrabold text-gray-900 mb-2">Payment Method:</p>
+                  <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="Cash on Delivery"
+                        checked
+                        onchange="toggleOnlinePaymentBadge(this.value)"
+                        class="pickle-radio"
+                      />
+                      <span class="text-sm font-bold text-gray-900">Cash on Delivery</span>
+                    </label>
+
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="Online Payment"
+                        onchange="toggleOnlinePaymentBadge(this.value)"
+                        class="pickle-radio"
+                      />
+                      <span class="text-sm font-bold text-gray-900">Online Payment</span>
+                    </label>
+                  </div>
+
+                  <div id="online-payment-drawer" class="hidden mt-3 p-3.5 rounded-xl bg-green-50/90 border-2 border-gray-900 space-y-3 transition-all">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-gray-900 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></span>
+                        Select Bank / E-Wallet Account:
+                      </span>
+                      <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-gray-900 text-[#6EE755]">INSTANT VERIFY</span>
+                    </div>
+
+                    <div id="bank-selector-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+
+                    <div id="merchant-account-info" class="hidden px-3 py-2 rounded-lg bg-white border border-gray-300 text-[11px] flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span class="text-gray-500 font-bold">Pay To:</span>
+                        <span id="merchant-bank-label" class="font-extrabold text-gray-900 ml-1">PICKLEPRO Official</span>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <span id="merchant-acct-num" class="font-mono font-extrabold text-green-700 bg-green-50 px-2 py-0.5 rounded border border-green-300">0084-9102-4418</span>
+                        <button
+                          type="button"
+                          onclick="copyMerchantAccount()"
+                          class="px-2 py-0.5 rounded bg-gray-900 hover:bg-gray-700 text-[#6EE755] font-extrabold text-[10px] tracking-wide transition-colors cursor-pointer">
+                          Copy
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div>
+                        <label for="payment-account-number" class="block text-[11px] font-extrabold text-gray-800 mb-1">
+                          Your Account / Mobile No. <span class="text-red-600">*</span>
+                        </label>
+                        <input
+                          id="payment-account-number"
+                          type="text"
+                          inputmode="numeric"
+                          placeholder="e.g. 0917 884 2026 / Acct #"
+                          class="w-full px-3 py-2 text-xs font-bold text-gray-900 placeholder-gray-400 bg-white border-2 border-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6EE755]"
+                        />
+                      </div>
+                      <div>
+                        <label for="payment-reference-number" class="block text-[11px] font-extrabold text-gray-800 mb-1">
+                          Reference No. (Optional)
+                        </label>
+                        <input
+                          id="payment-reference-number"
+                          type="text"
+                          placeholder="e.g. REF-902481"
+                          class="w-full px-3 py-2 text-xs font-bold text-gray-900 placeholder-gray-400 bg-white border-2 border-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6EE755]"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="checkout-error" class="hidden text-xs font-bold text-red-700 bg-red-50 border border-red-300 rounded-lg px-3 py-2"></div>
+
+                <button
+                  type="submit"
+                  class="btn-lime w-full mt-1 py-3 px-5 rounded-xl font-display font-extrabold text-base sm:text-lg text-gray-900 cursor-pointer">
+                  Place Order
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- COLUMN 3: ABOUT US CARD -->
+          <div id="about-section" class="lg:col-span-3 bento-card stagger-item relative overflow-hidden p-5 sm:p-6 flex flex-col justify-between text-center" style="animation-delay: 0.28s;">
+            <div class="flex justify-start">
+              <div class="pill-header px-5 py-1.5 inline-flex items-center">
+                <h2 class="font-display font-extrabold text-base sm:text-lg text-gray-900 tracking-tight">
+                  About Us
+                </h2>
+              </div>
+            </div>
+
+            <div class="my-4 flex flex-col items-center relative">
+              <p class="font-bold text-base text-gray-800 leading-snug mb-3">
+                Your trusted<br/>pickleball store.
+              </p>
+
+              <div class="relative w-36 h-28 flex items-center justify-center">
+                <svg viewBox="0 0 180 110" fill="none" class="absolute inset-0 w-full h-full pointer-events-none">
+                  <polygon points="10,92 165,24 148,46" fill="#5CE63E" opacity="0.85"/>
+                  <polygon points="35,98 175,52 156,68" fill="#6EE755" opacity="0.9"/>
+                </svg>
+                <img
+                  src="pic.png"
+                  alt="Official Tournament Yellow Pickleball"
+                  onerror="this.src='https://placehold.co/150x150/facc15/111827?text=Ball'"
+                  class="relative z-10 w-24 h-24 object-contain rounded-full mix-blend-multiply drop-shadow-md transform hover:rotate-12 transition-transform duration-300"
+                />
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-gray-200">
+              <p class="text-xs font-bold text-gray-600">Owned by:</p>
+              <p class="font-display font-extrabold text-sm sm:text-base text-gray-900 tracking-wide mt-0.5">
+                Ian Bryle A. Serenio
+              </p>
+              <button
+                type="button"
+                onclick="navigateTo('about')"
+                class="mt-2 inline-flex items-center gap-1 text-xs font-extrabold text-green-700 hover:text-gray-900 underline decoration-2 underline-offset-2 transition-colors cursor-pointer">
+                <span>Our Story & Specs</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+        </section>
+      </div>
+
+      <!-- VIEW 2: SHOP PAGE -->
+      <div id="view-shop" class="page-view hidden flex-col gap-5">
+        <div class="bento-card stagger-item p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white relative overflow-hidden" style="animation-delay: 0.04s;">
+          <div aria-hidden="true" class="pointer-events-none absolute -right-10 -top-10 w-72 h-24 bg-[#6EE755]/25 -rotate-12 rounded-full"></div>
+          <div class="relative z-10">
+            <div class="pill-header px-5 py-1 inline-flex items-center mb-2">
+              <span class="font-display font-extrabold text-sm text-gray-900">Official Pro Gear</span>
+            </div>
+            <h1 class="font-display font-extrabold italic text-3xl sm:text-4xl text-gray-900 tracking-tight">
+              PICKLEPRO Equipment Catalog
+            </h1>
+            <p class="text-sm font-semibold text-gray-600 mt-1">
+              Tournament-grade raw carbon fiber paddles, precision-drilled balls, and court bundles.
+            </p>
+          </div>
+
+          <div class="relative z-10 flex flex-wrap items-center gap-2">
+            <button type="button" data-cat="all" onclick="filterShopCategory('all')"
+              class="shop-cat-btn px-4 py-2 rounded-xl border-2 border-gray-900 bg-[#6EE755] font-display font-extrabold text-xs sm:text-sm text-gray-900 shadow-[0_2px_0_0_#111827] cursor-pointer">
+              All Products
+            </button>
+            <button type="button" data-cat="paddles" onclick="filterShopCategory('paddles')"
+              class="shop-cat-btn px-4 py-2 rounded-xl border-2 border-gray-900 bg-white hover:bg-gray-100 font-display font-extrabold text-xs sm:text-sm text-gray-900 cursor-pointer">
+              Carbon Paddles
+            </button>
+            <button type="button" data-cat="balls" onclick="filterShopCategory('balls')"
+              class="shop-cat-btn px-4 py-2 rounded-xl border-2 border-gray-900 bg-white hover:bg-gray-100 font-display font-extrabold text-xs sm:text-sm text-gray-900 cursor-pointer">
+              Balls & Bundles
+            </button>
+          </div>
+        </div>
+
+        <div id="shop-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+
+        <div class="bento-card stagger-item p-5 flex flex-col sm:flex-row items-center justify-between gap-4 bg-gray-900 text-white" style="animation-delay: 0.22s;">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[#6EE755] text-gray-900 border-2 border-white flex items-center justify-center font-display font-extrabold text-lg">
+              🛒
+            </span>
+            <div>
+              <p class="font-display font-extrabold text-base sm:text-lg">
+                Ready to complete your order?
+              </p>
+              <p class="text-xs text-gray-300 font-medium">
+                Your cart updates automatically across all pages. Cash on Delivery & Bank/E-Wallet payments available.
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="jumpToCart()" class="btn-lime px-6 py-3 rounded-xl font-display font-extrabold text-sm sm:text-base text-gray-900 whitespace-nowrap cursor-pointer">
+            Review Cart & Checkout →
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 3: MY ORDERS TRACKING PAGE -->
+      <div id="view-orders" class="page-view hidden flex-col gap-5">
+        <div class="bento-card stagger-item p-5 sm:p-7 bg-white relative overflow-hidden" style="animation-delay: 0.04s;">
+          <div aria-hidden="true" class="pointer-events-none absolute -right-12 -top-10 w-80 h-24 bg-[#6EE755]/25 -rotate-12 rounded-full"></div>
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b-2 border-gray-900">
+            <div>
+              <div class="pill-header px-5 py-1 inline-flex items-center mb-2">
+                <span class="font-display font-extrabold text-sm text-gray-900">Order Center & Parcel Tracker</span>
+              </div>
+              <h1 class="font-display font-extrabold italic text-3xl sm:text-4xl text-gray-900 tracking-tight">
+                My Orders & Deliveries
+              </h1>
+              <p class="text-sm font-semibold text-gray-600 mt-1">
+                Track your checked-out pickleball gear, confirm parcel delivery, leave reviews, or manage returns.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="navigateTo('home')" class="px-4 py-2.5 rounded-xl border-2 border-gray-900 bg-white hover:bg-gray-100 font-display font-extrabold text-xs sm:text-sm text-gray-900 cursor-pointer">
+                ← Back to Checkout
+              </button>
+              <button type="button" onclick="navigateTo('shop')" class="btn-lime px-4 py-2.5 rounded-xl font-display font-extrabold text-xs sm:text-sm text-gray-900 cursor-pointer">
+                + Order More Gear
+              </button>
+            </div>
+          </div>
+
+          <div id="order-status-tabs" class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-5">
+            <button type="button" data-status="to-ship" onclick="setOrderTab('to-ship')"
+              class="order-tab-btn p-3 rounded-xl border-2 border-gray-900 bg-[#6EE755] shadow-[0_3px_0_0_#111827] flex items-center justify-between gap-2 text-left transition-all cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">📦</span>
+                <span class="font-display font-extrabold text-xs sm:text-sm text-gray-900">To Ship</span>
+              </div>
+              <span id="tab-count-to-ship" class="px-2 py-0.5 rounded-full bg-gray-900 text-[#6EE755] text-xs font-extrabold">0</span>
+            </button>
+
+            <button type="button" data-status="to-receive" onclick="setOrderTab('to-receive')"
+              class="order-tab-btn p-3 rounded-xl border-2 border-gray-900 bg-white hover:bg-gray-50 flex items-center justify-between gap-2 text-left transition-all cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🚚</span>
+                <span class="font-display font-extrabold text-xs sm:text-sm text-gray-900">To Receive</span>
+              </div>
+              <span id="tab-count-to-receive" class="px-2 py-0.5 rounded-full bg-gray-200 text-gray-900 text-xs font-extrabold">0</span>
+            </button>
+
+            <button type="button" data-status="to-review" onclick="setOrderTab('to-review')"
+              class="order-tab-btn p-3 rounded-xl border-2 border-gray-900 bg-white hover:bg-gray-50 flex items-center justify-between gap-2 text-left transition-all cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">⭐</span>
+                <span class="font-display font-extrabold text-xs sm:text-sm text-gray-900">To Review</span>
+              </div>
+              <span id="tab-count-to-review" class="px-2 py-0.5 rounded-full bg-gray-200 text-gray-900 text-xs font-extrabold">0</span>
+            </button>
+
+            <button type="button" data-status="return" onclick="setOrderTab('return')"
+              class="order-tab-btn p-3 rounded-xl border-2 border-gray-900 bg-white hover:bg-gray-50 flex items-center justify-between gap-2 text-left transition-all cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">↩️</span>
+                <span class="font-display font-extrabold text-xs sm:text-sm text-gray-900">Return</span>
+              </div>
+              <span id="tab-count-return" class="px-2 py-0.5 rounded-full bg-gray-200 text-gray-900 text-xs font-extrabold">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="orders-list-container" class="flex flex-col gap-4"></div>
+      </div>
+
+      <!-- VIEW 4: ABOUT PAGE -->
+      <div id="view-about" class="page-view hidden flex-col gap-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7 bento-card stagger-item p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden" style="animation-delay: 0.04s;">
+            <div aria-hidden="true" class="pointer-events-none absolute -right-16 top-10 w-80 h-14 bg-[#6EE755]/25 -rotate-[25deg] rounded-full"></div>
+            <div>
+              <div class="pill-header px-5 py-1.5 inline-flex items-center mb-4">
+                <span class="font-display font-extrabold text-base text-gray-900">About PICKLEPRO</span>
+              </div>
+              <h1 class="font-display font-extrabold italic text-3xl sm:text-4xl text-gray-900 leading-tight">
+                Engineered to Help You<br/><span class="text-green-600">Play Better. Hit Harder.</span>
+              </h1>
+              <p class="mt-4 text-sm sm:text-base text-gray-700 font-medium leading-relaxed">
+                Founded with a passion for fast-paced court performance, <strong>PICKLEPRO</strong> equips beginners, club competitors, and tournament athletes with high-spin raw carbon fiber paddles and durable outdoor pickleballs at honest local prices.
+              </p>
+              <p class="mt-3 text-sm sm:text-base text-gray-700 font-medium leading-relaxed">
+                Every paddle is balanced for explosive baseline drives and soft kitchen dinks—giving players effortless control without sacrificing power.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t-2 border-gray-900 grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                <p class="font-display font-extrabold text-xl sm:text-2xl text-green-600">T700</p>
+                <p class="text-xs font-bold text-gray-700 mt-0.5">Raw Carbon Face</p>
+              </div>
+              <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                <p class="font-display font-extrabold text-xl sm:text-2xl text-green-600">16mm</p>
+                <p class="text-xs font-bold text-gray-700 mt-0.5">Polymer Honeycomb</p>
+              </div>
+              <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                <p class="font-display font-extrabold text-xl sm:text-2xl text-green-600">40-Hole</p>
+                <p class="text-xs font-bold text-gray-700 mt-0.5">Pro Flight Balls</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bento-card stagger-item p-6 sm:p-8 flex flex-col justify-between text-center bg-white" style="animation-delay: 0.12s;">
+            <div class="flex justify-center">
+              <span class="px-4 py-1 rounded-full bg-gray-900 text-[#6EE755] font-display font-extrabold text-xs uppercase tracking-wider">
+                Store Founder
+              </span>
+            </div>
+
+            <div class="my-5 flex flex-col items-center">
+              <div class="w-44 h-44 rounded-2xl border-2 border-gray-900 overflow-hidden bg-white shadow-sm mb-4">
+                <img
+                  src="prof.png"
+                  alt="PICKLEPRO Court Showcase"
+                  onerror="this.src='https://placehold.co/300x300/ffffff/111827?text=PICKLEPRO'"
+                  class="w-full h-full object-cover object-top"
+                />
+              </div>
+              <h2 class="font-display font-extrabold text-2xl text-gray-900 tracking-wide">
+                Ian Bryle A. Serenio
+              </h2>
+              <p class="text-xs font-bold text-green-700 uppercase tracking-wider mt-1">
+                Owner • PICKLEPRO Official Store
+              </p>
+              <p class="text-sm text-gray-600 font-medium mt-3 max-w-sm">
+                "Our goal is simple: put pro-level carbon paddles into the hands of every local pickleball player so anyone can step onto the court with confidence."
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="button" onclick="navigateTo('shop')" class="btn-lime flex-1 py-2.5 px-4 rounded-xl font-display font-extrabold text-sm text-gray-900 cursor-pointer">
+                Explore Paddles →
+              </button>
+              <button type="button" onclick="navigateTo('contact')" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-gray-900 bg-white hover:bg-gray-100 font-display font-extrabold text-sm text-gray-900 cursor-pointer">
+                Contact Store
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 5: CONTACT PAGE -->
+      <div id="view-contact" class="page-view hidden flex-col gap-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7 bento-card stagger-item p-6 sm:p-8" style="animation-delay: 0.04s;">
+            <div class="pill-header px-5 py-1.5 inline-flex items-center mb-4">
+              <h1 class="font-display font-extrabold text-base sm:text-lg text-gray-900">
+                Send Us a Message
+              </h1>
+            </div>
+            <p class="text-sm font-semibold text-gray-600 mb-5">
+              Need help choosing between the <strong>Pro Paddle</strong> and <strong>Pro Lite</strong>, or want to inquire about club orders? Drop a message below and it will be sent directly to our email!
+            </p>
+
+            <form id="contact-page-form" onsubmit="handleContactSubmit(event)" class="space-y-3.5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-extrabold text-gray-800 mb-1">Your Name</label>
+                  <input id="contact-name" type="text" required placeholder="Juan Dela Cruz"
+                    class="w-full px-3.5 py-2.5 text-sm font-semibold bg-gray-50 border-2 border-gray-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6EE755]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-gray-800 mb-1">Email or Phone</label>
+                  <input id="contact-email" type="text" required placeholder="0917 123 4567 / email@domain.com"
+                    class="w-full px-3.5 py-2.5 text-sm font-semibold bg-gray-50 border-2 border-gray-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6EE755]" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-gray-800 mb-1">Topic</label>
+                <select id="contact-topic" class="w-full px-3.5 py-2.5 text-sm font-semibold bg-gray-50 border-2 border-gray-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6EE755]">
+                  <option value="Product Recommendation">Paddle & Gear Recommendation</option>
+                  <option value="Order & Delivery Inquiry">Order & Delivery Tracking</option>
+                  <option value="Bulk / Club Discount">Bulk / Pickleball Club Order</option>
+                  <option value="Warranty & Support">Warranty & Customer Support</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-gray-800 mb-1">Message</label>
+                <textarea id="contact-message" rows="3" required placeholder="How can PICKLEPRO help your game today?"
+                  class="w-full px-3.5 py-2.5 text-sm font-semibold bg-gray-50 border-2 border-gray-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6EE755]"></textarea>
+              </div>
+
+              <div id="contact-feedback" class="hidden text-xs font-extrabold px-3.5 py-2.5 rounded-xl border"></div>
+
+              <button type="submit" class="btn-lime w-full sm:w-auto px-8 py-3 rounded-xl font-display font-extrabold text-base text-gray-900 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                Send Inquiry →
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <div class="bento-card stagger-item p-6" style="animation-delay: 0.12s;">
+              <div class="pill-header px-5 py-1.5 inline-flex items-center mb-4">
+                <h2 class="font-display font-extrabold text-base text-gray-900">Store Information</h2>
+              </div>
+              <div class="space-y-3 text-sm">
+                <div class="flex items-center justify-between py-1.5 border-b border-gray-200">
+                  <span class="font-bold text-gray-500">Store Owner</span>
+                  <span class="font-display font-extrabold text-gray-900">Ian Bryle A. Serenio</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5 border-b border-gray-200">
+                  <span class="font-bold text-gray-500">Hotline</span>
+                  <span class="font-extrabold text-gray-900">09283165509</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5 border-b border-gray-200">
+                  <span class="font-bold text-gray-500">Email</span>
+                  <span class="font-extrabold text-green-700">ianbryle4@gmail.com</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5">
+                  <span class="font-bold text-gray-500">Dispatch Hours</span>
+                  <span class="font-extrabold text-gray-900">Mon – Sun, 8AM – 8PM</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-card stagger-item p-6 flex-1" style="animation-delay: 0.18s;">
+              <h3 class="font-display font-extrabold text-base text-gray-900 mb-3">Quick FAQs</h3>
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <details class="group bg-gray-50 border border-gray-300 rounded-xl p-3" open>
+                  <summary class="font-extrabold text-gray-900 cursor-pointer list-none flex items-center justify-between">
+                    <span>Pro Paddle vs. Pro Lite — which should I pick?</span>
+                    <span class="text-green-600 font-black">+</span>
+                  </summary>
+                  <p class="mt-2 text-gray-600 font-medium leading-relaxed">
+                    <strong>Pro Paddle (₱15,000)</strong> offers maximum power and spin for aggressive baseline hitters. <strong>Pro Lite (₱13,500)</strong> is lighter for ultra-fast hand speed at the kitchen net.
+                  </p>
+                </details>
+                <details class="group bg-gray-50 border border-gray-300 rounded-xl p-3">
+                  <summary class="font-extrabold text-gray-900 cursor-pointer list-none flex items-center justify-between">
+                    <span>Do you offer Cash on Delivery & Bank Transfer?</span>
+                    <span class="text-green-600 font-black">+</span>
+                  </summary>
+                  <p class="mt-2 text-gray-600 font-medium leading-relaxed">
+                    Yes! Select <strong>Cash on Delivery</strong> or <strong>Online Payment</strong> (BDO, BPI, Metrobank, UnionBank, GCash, or Maya) at checkout and track your parcel anytime in <strong>Orders</strong>.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- 4. FULL-WIDTH DARK CHARCOAL FOOTER BAR -->
+  <footer class="w-full bg-gray-900 border-t-4 border-gray-950 relative overflow-hidden py-4 px-4 mt-auto">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-36 sm:w-56 overflow-hidden">
+      <div class="absolute -left-6 top-0 bottom-0 w-12 bg-[#5CE63E] transform -skew-x-[32deg]"></div>
+      <div class="absolute left-12 top-0 bottom-0 w-6 bg-[#6EE755]/85 transform -skew-x-[32deg]"></div>
+    </div>
+
+    <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-36 sm:w-56 overflow-hidden">
+      <div class="absolute right-12 top-0 bottom-0 w-6 bg-[#6EE755]/85 transform -skew-x-[32deg]"></div>
+      <div class="absolute -right-6 top-0 bottom-0 w-16 bg-[#5CE63E] transform -skew-x-[32deg]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-white">
+      <span class="font-display font-extrabold italic tracking-wider text-sm sm:text-base">PICKLEPRO</span>
+      <span class="text-[#6EE755] font-bold">|</span>
+      <span class="font-semibold italic text-sm sm:text-base text-gray-100">Play Better. Hit Harder.</span>
+    </div>
+  </footer>
+
+  <!-- ORDER CONFIRMATION MODAL / RECEIPT -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/70 backdrop-blur-xs p-4">
+    <div class="bg-white border-2 border-gray-900 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-3 border-b-2 border-gray-900">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-[#6EE755] border-2 border-gray-900 flex items-center justify-center font-extrabold text-gray-900">✓</span>
+          <h3 class="font-display font-extrabold text-xl text-gray-900">Order Confirmed!</h3>
+        </div>
+        <span id="receipt-order-id" class="text-xs font-extrabold bg-gray-100 border border-gray-900 px-2.5 py-1 rounded-lg">#PP-8492</span>
+      </div>
+
+      <div class="py-4 space-y-3 text-sm">
+        <p class="text-gray-700 font-medium">
+          Thank you for shopping at <strong class="text-gray-900">PICKLEPRO</strong>! Your gear is being prepared for dispatch.
+        </p>
+
+        <div class="bg-gray-50 border border-gray-300 rounded-xl p-3 space-y-1 text-xs">
+          <div><span class="font-bold text-gray-500">Customer:</span> <span id="receipt-name" class="font-extrabold text-gray-900"></span></div>
+          <div><span class="font-bold text-gray-500">Phone:</span> <span id="receipt-phone" class="font-bold text-gray-900"></span></div>
+          <div><span class="font-bold text-gray-500">Address:</span> <span id="receipt-address" class="font-bold text-gray-900"></span></div>
+          <div><span class="font-bold text-gray-500">Payment:</span> <span id="receipt-payment" class="font-extrabold text-green-700"></span></div>
+          <div id="receipt-bank-row" class="hidden pt-1 mt-1 border-t border-gray-200 flex flex-col gap-0.5">
+            <div><span class="font-bold text-gray-500">Bank / Wallet:</span> <span id="receipt-bank-name" class="font-extrabold text-gray-900"></span></div>
+            <div><span class="font-bold text-gray-500">Paid From No.:</span> <span id="receipt-bank-account" class="font-mono font-extrabold text-gray-900"></span></div>
+            <div id="receipt-ref-line" class="hidden"><span class="font-bold text-gray-500">Reference No.:</span> <span id="receipt-ref-num" class="font-mono font-extrabold text-green-700"></span></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-1.5">Order Summary</p>
+          <div id="receipt-items" class="space-y-1.5 max-h-36 overflow-y-auto border-y border-gray-200 py-2 text-xs"></div>
+          <div class="flex items-center justify-between pt-2 font-display font-extrabold text-base">
+            <span>Total Paid / Due:</span>
+            <span id="receipt-total" class="text-green-600 text-lg">₱0</span>
+          </div>
+        </div>
+
+        <div class="text-center pt-2 text-[11px] font-bold text-gray-500">
+          Verified Official Store Receipt • Owned by: <span class="text-gray-900 font-extrabold">Ian Bryle A. Serenio</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button
+          type="button"
+          onclick="goToOrdersFromModal()"
+          class="btn-lime flex-1 py-2.5 px-4 rounded-xl font-display font-extrabold text-sm sm:text-base text-gray-900 cursor-pointer">
+          Track My Order →
+        </button>
+        <button
+          type="button"
+          onclick="closeOrderModal()"
+          class="py-2.5 px-4 rounded-xl border-2 border-gray-900 bg-white hover:bg-gray-100 font-display font-extrabold text-sm text-gray-900 cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RETURN REQUEST MODAL -->
+  <div id="return-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/70 backdrop-blur-xs p-4">
+    <div class="bg-white border-2 border-gray-900 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-3 border-b-2 border-gray-900">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-amber-300 border-2 border-gray-900 flex items-center justify-center font-extrabold text-gray-900">↩</span>
+          <h3 class="font-display font-extrabold text-lg text-gray-900">Request Order Return</h3>
+        </div>
+        <span id="return-modal-order-id" class="text-xs font-extrabold bg-gray-100 border border-gray-900 px-2.5 py-1 rounded-lg">#PP-0000</span>
+      </div>
+
+      <form onsubmit="submitReturnRequest(event)" class="py-4 space-y-3 text-sm">
+        <input type="hidden" id="return-target-order-id" />
+        <div>
+          <label for="return-reason-select" class="block text-xs font-extrabold text-gray-800 mb-1">Reason for Return / Refund</label>
+          <select id="return-reason-select" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold bg-gray-50 border-2 border-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#6EE755]">
+            <option value="Wrong paddle weight / grip size ordered">Wrong paddle weight / grip size ordered</option>
+            <option value="Damaged packaging or surface defect on arrival">Damaged packaging or surface defect on arrival</option>
+            <option value="Received incorrect item or color variant">Received incorrect item or color variant</option>
+            <option value="Change of mind (Unopened / Unused gear)">Change of mind (Unopened / Unused gear)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="return-notes-input" class="block text-xs font-extrabold text-gray-800 mb-1">Additional Details (Optional)</label>
+          <textarea id="return-notes-input" rows="2" placeholder="Describe any issue or preferred exchange paddle..."
+            class="w-full px-3 py-2 text-xs sm:text-sm font-semibold bg-gray-50 border-2 border-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#6EE755]"></textarea>
+        </div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button type="submit" class="btn-lime flex-1 py-2.5 rounded-xl font-display font-extrabold text-sm text-gray-900 cursor-pointer">
+            Confirm Return Request
+          </button>
+          <button type="button" onclick="closeReturnModal()" class="px-4 py-2.5 rounded-xl border-2 border-gray-900 bg-white hover:bg-gray-100 font-display font-extrabold text-sm text-gray-900 cursor-pointer">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- APPLICATION STATE, MULTI-PAGE ROUTER & ANIMATIONS -->
+  <script>
+    const STORE_OWNER_EMAIL = 'ianbryle4@gmail.com';
+    const WEB3FORMS_ACCESS_KEY = '4346e090-04be-441d-bbcb-c1f419b45113';
+
+    const PRODUCTS = [
+      {
+        id: 'pro-paddle',
+        name: 'Pro Paddle',
+        price: 15000,
+        category: 'paddles',
+        badge: 'Best Seller',
+        specs: ['T700 Carbon Fiber', '16mm Core', 'USAPA Approved'],
+        description: 'Matte black carbon face with neon lime edge & speed lines for spin and power.',
+        image: '1.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Pro+Paddle'
+      },
+      {
+        id: 'pro-lite',
+        name: 'Pro Lite',
+        price: 13500,
+        category: 'paddles',
+        badge: '13mm Grit',
+        specs: ['7.5–8.0 oz', 'Max Grit Surface', 'Honeycomb Core'],
+        description: 'Responsive fiberglass & honeycomb build engineered for quick hands and clean control.',
+        image: '2.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Pro+Lite'
+      },
+      {
+        id: 'pickleball-ball',
+        name: 'Pickleball Ball',
+        price: 250,
+        category: 'balls',
+        badge: '40-Hole Pro',
+        specs: ['40 Precision Holes', 'High-Vis Neon', 'Outdoor Spec'],
+        description: 'Seamless outdoor tournament ball engineered for consistent bounce and flight.',
+        image: 'b1.jpeg',
+        fallback: 'https://placehold.co/300x300/facc15/111827?text=Pickleball+Ball'
+      },
+      {
+        id: 'signature-silver-16mm',
+        name: 'Signature 16mm Control',
+        price: 11999,
+        category: 'paddles',
+        badge: 'Tour Control',
+        specs: ['16mm Core', 'Max Grit', 'Balanced Swing'],
+        description: 'Silver & charcoal tour paddle designed for soft kitchen resets and pinpoint placement.',
+        image: '7.jpeg.webp',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Signature+16mm'
+      },
+      {
+        id: 'vitaluxe-power-v',
+        name: 'Vitaluxe Gold Power',
+        price: 9999,
+        category: 'paddles',
+        badge: 'Aero Throat',
+        specs: ['Carbon Surface', 'Throat Vent', 'Overgrip Included'],
+        description: 'Bold gold-and-black power paddle with throat airflow cutouts for faster swing speed.',
+        image: '5.png',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Vitaluxe+Gold'
+      },
+      {
+        id: 'leatou-t700-rose',
+        name: 'Tour Pro T700 Rose',
+        price: 10000,
+        category: 'paddles',
+        badge: '16mm T700',
+        specs: ['16mm T700 Carbon', 'Tacky Grip', 'High Spin'],
+        description: 'High-contrast carbon face with vibrant magenta trim and cushioned perforated grip.',
+        image: '4.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Tour+Pro+T700'
+      },
+      {
+        id: 'halo-control-lime',
+        name: 'Halo Control Lime',
+        price: 16999,
+        category: 'paddles',
+        badge: 'Raw Spin',
+        specs: ['16mm Max Core', 'Raw Spin Face', 'Neon Grip'],
+        description: 'Checkered carbon weave with electric lime guard & grip for aggressive top-spin drives.',
+        image: '6.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Halo+Control'
+      },
+      {
+        id: 'JOOLA Perseus Double Vision',
+        name: 'JOOLA Perseus Double Vision',
+        price: 7250,
+        category: 'paddles',
+        badge: 'Thermoformed',
+        specs: ['Unibody Foam Edge', 'T700 Raw Carbon', '16mm Core'],
+        description: 'Heat-molded unibody frame with perimeter foam injection for an expanded sweet spot.',
+        image: '9.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Apex+16mm'
+      },
+      {
+        id: 'JOOLA Scorpeus Double Vision',
+        name: 'JOOLA Scorpeus Double Vision',
+        price: 7250,
+        category: 'paddles',
+        badge: 'Aramid Fiber',
+        specs: ['100% Kevlar Face', '16mm Plush Core', 'Elongated'],
+        description: 'Ultra-durable aramid fiber weave delivering plush dwell time and explosive pop.',
+        image: '8.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Vortex+Kevlar'
+      },
+      {
+        id: 'Spartus Spitfire 16mm',
+        name: 'Spartus Spitfire 16mm',
+        price: 7100,
+        category: 'paddles',
+        badge: 'Extra Reach',
+        specs: ['16.5" Length', 'Carbon Friction', '5.5" Handle'],
+        description: 'Extended reach frame built for two-handed backhands and heavy baseline topspin.',
+        image: '10.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Hyperion+CFS'
+      },
+      {
+        id: 'Luzz Cannon2 M1',
+        name: 'Luzz Cannon2 M1',
+        price: 8200,
+        category: 'paddles',
+        badge: 'Edgeless',
+        specs: ['Zero Edge Guard', '14mm Speed Core', '7.7 oz'],
+        description: 'Aerodynamic edgeless profile eliminates mishits and maximizes hand speed at the net.',
+        image: '11.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Phantom+Air'
+      },
+      {
+        id: 'Labs Project BoomStick',
+        name: 'Labs Project BoomStick',
+        price: 12800,
+        category: 'paddles',
+        badge: 'High Pop',
+        specs: ['14mm Power Core', '3K Carbon Face', '8.2 oz'],
+        description: 'Crisp, lively response tailored for aggressive singles players and put-away volleys.',
+        image: '12.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Striker+14mm'
+      },
+      {
+        id: 'Enflexy Mjolnir',
+        name: 'Enflexy Mjolnir',
+        price: 5000,
+        category: 'paddles',
+        badge: 'Max Sweet Spot',
+        specs: ['8.2" Wide Face', '16mm Honeycomb', 'Forgiving'],
+        description: 'Generous widebody hitting surface that turns off-center blocks into clean resets.',
+        image: '13.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Zenith+Widebody'
+      },
+      {
+        id: 'Franklin FS Tour',
+        name: 'Franklin FS Tour',
+        price: 4999,
+        category: 'paddles',
+        badge: 'Titanium Weave',
+        specs: ['Titanium-Carbon', '16mm Core', 'Octagonal Grip'],
+        description: 'Interwoven titanium-carbon threads add torsional stability and crisp ball feedback.',
+        image: '14.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Nova+Titanium'
+      },
+      {
+        id: 'Black Knight Dynasty',
+        name: 'Black Knight Dynasty',
+        price: 3500,
+        category: 'paddles',
+        badge: 'All-Court',
+        specs: ['15mm Hybrid Core', 'Hybrid Shape', '7.9 oz'],
+        description: 'Bridges the gap between elongated power and widebody stability for all-court play.',
+        image: '15.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Pulse+Hybrid'
+      },
+      {
+        id: 'RPM Pickleball Paddle ',
+        name: 'RPM Pickleball Paddle ',
+        price: 3000,
+        category: 'paddles',
+        badge: 'Limited Edition',
+        specs: ['Triple-Black Matte', 'T700 Raw Peel-Ply', '16mm Core'],
+        description: 'All-black stealth aesthetic paired with high-friction peel-ply texture for heavy slice.',
+        image: '16.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Eclipse+Stealth'
+      },
+      {
+        id: 'Sypik triton 5',
+        name: 'Sypik triton 5',
+        price: 2500,
+        category: 'paddles',
+        badge: 'Club Value',
+        specs: ['Graphite Face', '13mm Nomex-Poly', '7.6 oz'],
+        description: 'Lightweight, durable graphite paddle ideal for advancing club and league players.',
+        image: '17.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Ignite+Graphite'
+      },
+      {
+        id: 'Kamito Alpha-X Triple Star',
+        name: 'Kamito Alpha-X Triple Star',
+        price: 2000,
+        category: 'paddles',
+        badge: 'Beginner Pick',
+        specs: ['Textured Fiberglass', 'Cushion Grip', '7.8 oz'],
+        description: 'Easy-to-swing fiberglass face with extra pop to help newer players clear the net effortlessly.',
+        image: '18.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Ace+Starter'
+      },
+      {
+        id: 'Ascent Pickleball Paddle - Power',
+        name: 'Ascent Pickleball Paddle - Power',
+        price: 1800,
+        category: 'paddles',
+        badge: 'Flagship Pro',
+        specs: ['18K Triaxial Carbon', '16mm Gen-3 Core', 'USAPA Pro'],
+        description: 'Our flagship tournament weapon engineered for maximum dwell time, spin RPM, and power.',
+        image: '19.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Titan+Tour+XL'
+      }
+    ];
+
+    let cart = [
+      {
+        id: 'pro-paddle',
+        name: 'Pro Paddle',
+        price: 15000,
+        image: '1.jpeg',
+        fallback: 'https://placehold.co/300x300/ffffff/111827?text=Pro+Paddle',
+        qty: 1
+      }
+    ];
+
+    const PAYMENT_BANKS = [
+      { id: 'bdo', name: 'BDO Unibank', short: 'BDO', badgeBg: 'bg-blue-800 text-amber-300', merchantAcct: '0084-9102-4418', hint: '10–12 digit BDO Account No.' },
+      { id: 'bpi', name: 'BPI', short: 'BPI', badgeBg: 'bg-red-700 text-white', merchantAcct: '3199-0482-15', hint: '10-digit BPI Account No.' },
+      { id: 'metrobank', name: 'Metrobank', short: 'MBTC', badgeBg: 'bg-sky-700 text-white', merchantAcct: '241-7-24150892-3', hint: '13-digit Metrobank Acct No.' },
+      { id: 'unionbank', name: 'UnionBank', short: 'UBP', badgeBg: 'bg-orange-600 text-white', merchantAcct: '1094-2810-7731', hint: '12-digit UnionBank Acct No.' },
+      { id: 'gcash', name: 'GCash', short: 'GCash', badgeBg: 'bg-blue-600 text-white', merchantAcct: '0928-316-5509', hint: '11-digit GCash Mobile No.' },
+      { id: 'maya', name: 'Maya', short: 'Maya', badgeBg: 'bg-emerald-600 text-white', merchantAcct: '0928-316-5509', hint: '11-digit Maya Mobile No.' }
+    ];
+
+    let selectedBankId = null;
+
+    const ORDERS_STORAGE_KEY = 'picklepro_orders_v1';
+    let orders = [];
+    let activeOrderTab = 'to-ship';
+    let draftRatings = {};
+
+    const PAGE_ORDER = ['home', 'shop', 'orders', 'about', 'contact'];
+    let currentPage = 'home';
+    let isTransitioning = false;
+    let searchQuery = '';
+    let activeShopCategory = 'all';
+
+    function formatPeso(amount) {
+      return '₱' + Number(amount).toLocaleString('en-PH');
+    }
+
+    function loadOrdersFromStorage() {
+      try {
+        const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            orders = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Could not read orders from localStorage:', err);
+      }
+      orders = [
+        {
+          id: 'PP-4821',
+          createdAt: 'Nov 25, 2026, 02:15 PM',
+          customerName: 'Marco Reyes',
+          phone: '0917 554 8890',
+          address: '142 Poblacion, Argao, Cebu',
+          paymentMethod: 'Online Payment',
+          bankName: 'GCash',
+          bankShort: 'GCash',
+          payerAccountNumber: '09175548890',
+          referenceNumber: 'GC-908412',
+          items: [
+            {
+              id: 'pro-lite',
+              name: 'Pro Lite',
+              price: 13500,
+              image: '2.jpeg',
+              fallback: 'https://placehold.co/300x300/ffffff/111827?text=Pro+Lite',
+              qty: 1
+            },
+            {
+              id: 'pickleball-ball',
+              name: 'Pickleball Ball',
+              price: 250,
+              image: 'b1.jpeg',
+              fallback: 'https://placehold.co/300x300/facc15/111827?text=Pickleball+Ball',
+              qty: 2
+            }
+          ],
+          total: 14000,
+          status: 'to-receive',
+          review: null,
+          returnInfo: null
+        }
+      ];
+      saveOrdersToStorage();
+    }
+
+    function saveOrdersToStorage() {
+      try {
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+      } catch (err) {
+        console.warn('Could not save orders to localStorage:', err);
+      }
+    }
+
+    function maskAccountNumber(numStr) {
+      const cleaned = String(numStr || '').trim();
+      if (cleaned.length <= 4) return cleaned;
+      const visible = cleaned.slice(-4);
+      return '•••• ' + visible;
+    }
+
+    function copyMerchantAccount() {
+      const acctEl = document.getElementById('merchant-acct-num');
+      if (!acctEl) return;
+      const textToCopy = acctEl.textContent.trim();
+
+      const tempInput = document.createElement('input');
+      tempInput.value = textToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied merchant account: ${textToCopy}`);
+      } catch (err) {
+        showToast(`Account: ${textToCopy}`);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function renderBankSelector() {
+      const grid = document.getElementById('bank-selector-grid');
+      if (!grid) return;
+
+      grid.innerHTML = PAYMENT_BANKS.map(bank => {
+        const isSelected = selectedBankId === bank.id;
+        return `
+          <button
+            type="button"
+            onclick="selectPaymentBank('${bank.id}')"
+            class="p-2 rounded-xl border-2 text-left transition-all flex items-center gap-2 cursor-pointer ${
+              isSelected
+                ? 'border-gray-900 bg-[#6EE755]/45 shadow-[0_2px_0_0_#111827] -translate-y-0.5'
+                : 'border-gray-300 bg-white hover:border-gray-900'
+            }">
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold tracking-tight ${bank.badgeBg} flex-shrink-0">
+              ${bank.short}
+            </span>
+            <span class="text-xs font-extrabold text-gray-900 truncate">${bank.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPaymentBank(bankId) {
+      selectedBankId = bankId;
+      renderBankSelector();
+
+      const bank = PAYMENT_BANKS.find(b => b.id === bankId);
+      const infoBox = document.getElementById('merchant-account-info');
+      const numInput = document.getElementById('payment-account-number');
+
+      if (bank && infoBox) {
+        infoBox.classList.remove('hidden');
+        document.getElementById('merchant-bank-label').textContent = `PICKLEPRO (${bank.name})`;
+        document.getElementById('merchant-acct-num').textContent = bank.merchantAcct;
+        if (numInput) {
+          numInput.placeholder = bank.hint;
+          numInput.focus();
+        }
+      }
+    }
+
+    function updateNavIndicator(pageKey) {
+      const indicator = document.getElementById('nav-indicator');
+      const group = document.getElementById('nav-pill-group');
+      const activeBtn = group ? group.querySelector(`[data-page="${pageKey}"]`) : null;
+      if (!indicator || !activeBtn || !group) return;
+
+      const leftOffset = activeBtn.offsetLeft - 4;
+      const topOffset = activeBtn.offsetTop - 4;
+
+      indicator.style.width = `${activeBtn.offsetWidth}px`;
+      indicator.style.height = `${activeBtn.offsetHeight}px`;
+      indicator.style.transform = `translate(${leftOffset}px, ${topOffset}px)`;
+
+      group.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-page') === pageKey) {
+          btn.classList.add('text-gray-900', 'font-extrabold');
+          btn.classList.remove('text-gray-700');
+        } else {
+          btn.classList.remove('text-gray-900', 'font-extrabold');
+          btn.classList.add('text-gray-700');
+        }
+      });
+    }
+
+    function handleNavButtonClick(event, targetPage) {
+      const btn = event.currentTarget;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+      ripple.className = 'nav-ripple';
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 500);
+
+      navigateTo(targetPage);
+    }
+
+    function navigateTo(targetPage, callbackAfterEnter = null) {
+      if (!PAGE_ORDER.includes(targetPage)) return;
+      if (targetPage === currentPage) {
+        updateNavIndicator(targetPage);
+        if (typeof callbackAfterEnter === 'function') callbackAfterEnter();
+        return;
+      }
+      if (isTransitioning) return;
+
+      const oldIndex = PAGE_ORDER.indexOf(currentPage);
+      const newIndex = PAGE_ORDER.indexOf(targetPage);
+      const goingForward = newIndex > oldIndex;
+
+      const oldView = document.getElementById(`view-${currentPage}`);
+      const newView = document.getElementById(`view-${targetPage}`);
+      if (!oldView || !newView) return;
+
+      isTransitioning = true;
+      currentPage = targetPage;
+      updateNavIndicator(targetPage);
+
+      const animClasses = ['page-enter-right', 'page-enter-left', 'page-exit-left', 'page-exit-right'];
+      oldView.classList.remove(...animClasses);
+      newView.classList.remove(...animClasses);
+
+      oldView.classList.add(goingForward ? 'page-exit-left' : 'page-exit-right');
+
+      setTimeout(() => {
+        oldView.classList.add('hidden');
+        oldView.classList.remove('flex', ...animClasses);
+
+        newView.querySelectorAll('.stagger-item').forEach(el => {
+          el.style.animation = 'none';
+          void el.offsetWidth;
+          el.style.animation = '';
+        });
+
+        newView.classList.remove('hidden');
+        newView.classList.add('flex', goingForward ? 'page-enter-right' : 'page-enter-left');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        setTimeout(() => {
+          newView.classList.remove(...animClasses);
+          isTransitioning = false;
+          if (typeof callbackAfterEnter === 'function') callbackAfterEnter();
+        }, 440);
+      }, 210);
+    }
+
+    function jumpToCart() {
+      if (currentPage !== 'home') {
+        navigateTo('home', () => scrollToAndHighlight('cart-section'));
+      } else {
+        scrollToAndHighlight('cart-section');
+      }
+    }
+
+    function renderHomeProducts() {
+      const grid = document.getElementById('products-grid');
+      if (!grid) return;
+
+      const baseHomeProducts = PRODUCTS.slice(0, 3);
+      const list = searchQuery.trim()
+        ? PRODUCTS.filter(p => p.name.toLowerCase().includes(searchQuery.trim().toLowerCase()))
+        : baseHomeProducts;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full flex flex-col items-center justify-center py-8 text-center bg-gray-50 rounded-xl border-2 border-dashed border-gray-300">
+            <p class="font-bold text-gray-700 text-sm">No gear found matching "${escapeHtml(searchQuery)}"</p>
+            <button type="button" onclick="resetSearch()" class="mt-2 px-4 py-1.5 rounded-lg bg-[#6EE755] border-2 border-gray-900 font-bold text-xs cursor-pointer">
+              Reset Filter
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.slice(0, 3).map(product => `
+        <div class="group border-2 border-gray-900 rounded-xl p-3 bg-white flex flex-col items-center justify-between text-center hover:border-green-600 hover:shadow-md transition-all">
+          <div class="w-full flex justify-end">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 border border-gray-300">
+              ${product.badge}
+            </span>
+          </div>
+
+          <div class="w-28 h-28 sm:w-32 sm:h-32 my-1.5 flex items-center justify-center overflow-hidden">
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              onerror="this.src='${product.fallback}'"
+              class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-200"
+            />
+          </div>
+
+          <div class="w-full">
+            <h3 class="font-display font-extrabold text-sm sm:text-base text-gray-900 leading-tight">
+              ${product.name}
+            </h3>
+            <p class="font-display font-extrabold text-base sm:text-lg text-green-600 mt-0.5 mb-2.5">
+              ${formatPeso(product.price)}
+            </p>
+            <button
+              type="button"
+              onclick="addToCart('${product.id}')"
+              class="btn-lime w-full py-1.5 px-3 rounded-lg font-display font-extrabold text-xs sm:text-sm text-gray-900 cursor-pointer">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderShopCatalog() {
+      const grid = document.getElementById('shop-catalog-grid');
+      if (!grid) return;
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCat = activeShopCategory === 'all' || p.category === activeShopCategory;
+        const matchesSearch = !searchQuery.trim() ||
+          p.name.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
+          p.description.toLowerCase().includes(searchQuery.trim().toLowerCase());
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bento-card p-10 text-center">
+            <p class="font-display font-extrabold text-lg text-gray-800">No products match your current filter.</p>
+            <button type="button" onclick="resetSearch(); filterShopCategory('all');" class="btn-lime mt-3 px-5 py-2 rounded-xl font-display font-extrabold text-sm text-gray-900 cursor-pointer">
+              Show All Gear
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((product, idx) => `
+        <div class="bento-card stagger-item p-5 flex flex-col justify-between bg-white group" style="animation-delay: ${Math.min(0.04 * (idx + 1), 0.6)}s;">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#6EE755]/30 border border-gray-900 text-gray-900">
+                ${product.badge}
+              </span>
+              <span class="font-display font-extrabold text-lg text-green-600">
+                ${formatPeso(product.price)}
+              </span>
+            </div>
+
+            <div class="w-full h-48 rounded-xl bg-white border border-gray-200 p-3 flex items-center justify-center overflow-hidden mb-4">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                onerror="this.src='${product.fallback}'"
+                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            <h3 class="font-display font-extrabold text-xl text-gray-900">
+              ${product.name}
+            </h3>
+            <p class="text-xs text-gray-600 font-medium mt-1 leading-relaxed">
+              ${product.description}
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 mt-3 mb-4">
+              ${product.specs.map(spec => `
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-gray-100 text-gray-800 border border-gray-300">
+                  ${spec}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="addToCart('${product.id}')"
+            class="btn-lime w-full py-2.5 px-4 rounded-xl font-display font-extrabold text-sm text-gray-900 cursor-pointer">
+            Add to Cart • ${formatPeso(product.price)}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function filterShopCategory(category) {
+      activeShopCategory = category;
+      document.querySelectorAll('.shop-cat-btn').forEach(btn => {
+        if (btn.getAttribute('data-cat') === category) {
+          btn.classList.add('bg-[#6EE755]', 'shadow-[0_2px_0_0_#111827]');
+          btn.classList.remove('bg-white');
+        } else {
+          btn.classList.remove('bg-[#6EE755]', 'shadow-[0_2px_0_0_#111827]');
+          btn.classList.add('bg-white');
+        }
+      });
+      renderShopCatalog();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const totalEl = document.getElementById('cart-total-amount');
+      const badgeEl = document.getElementById('header-cart-badge');
+      const summaryEl = document.getElementById('cart-item-summary');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badgeEl.textContent = totalItems;
+      badgeEl.classList.toggle('scale-110', totalItems > 0);
+      setTimeout(() => badgeEl.classList.remove('scale-110'), 180);
+      summaryEl.textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
+      totalEl.textContent = formatPeso(totalPrice);
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="py-6 px-4 text-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-xl flex flex-col items-center gap-2">
+            <p class="text-sm font-bold text-gray-600">Your cart is currently empty.</p>
+            <button
+              type="button"
+              onclick="addToCart('pro-paddle')"
+              class="btn-lime px-4 py-1.5 rounded-lg font-display font-extrabold text-xs text-gray-900 cursor-pointer">
+              + Add Pro Paddle (₱15,000)
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-gray-50 border border-gray-200 hover:border-gray-400 transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-12 h-12 rounded-lg bg-white border border-gray-300 p-1 flex-shrink-0 flex items-center justify-center">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                onerror="this.src='${item.fallback}'"
+                class="w-full h-full object-contain mix-blend-multiply"
+              />
+            </div>
+            <div class="truncate">
+              <h4 class="font-display font-extrabold text-sm text-gray-900 truncate">${item.name}</h4>
+              <p class="font-extrabold text-sm text-green-600">${formatPeso(item.price)}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <div class="inline-flex items-center bg-white border-2 border-gray-900 rounded-lg overflow-hidden">
+              <button
+                type="button"
+                aria-label="Decrease quantity"
+                onclick="updateQty('${item.id}', -1)"
+                class="w-7 h-7 flex items-center justify-center font-extrabold text-gray-900 hover:bg-[#6EE755]/40 active:bg-[#6EE755] transition-colors cursor-pointer">
+                −
+              </button>
+              <span class="w-7 text-center font-extrabold text-xs text-gray-900 select-none">
+                ${item.qty}
+              </span>
+              <button
+                type="button"
+                aria-label="Increase quantity"
+                onclick="updateQty('${item.id}', 1)"
+                class="w-7 h-7 flex items-center justify-center font-extrabold text-gray-900 hover:bg-[#6EE755]/40 active:bg-[#6EE755] transition-colors cursor-pointer">
+                +
+              </button>
+            </div>
+
+            <button
+              type="button"
+              aria-label="Remove ${item.name}"
+              onclick="removeFromCart('${item.id}')"
+              class="p-1.5 rounded-lg text-gray-700 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+              title="Remove item">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          fallback: product.fallback,
+          qty: 1
+        });
+      }
+
+      renderCart();
+      showToast(`Added ${product.name} to cart`);
+    }
+
+    function updateQty(productId, delta) {
+      const idx = cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        const removedName = cart[idx].name;
+        cart.splice(idx, 1);
+        showToast(`Removed ${removedName} from cart`);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(productId) {
+      const item = cart.find(i => i.id === productId);
+      cart = cart.filter(i => i.id !== productId);
+      renderCart();
+      if (item) showToast(`Removed ${item.name}`);
+    }
+
+    function handleSearch(value) {
+      searchQuery = value;
+      renderHomeProducts();
+      renderShopCatalog();
+    }
+
+    function resetSearch() {
+      searchQuery = '';
+      const input = document.getElementById('product-search-input');
+      if (input) input.value = '';
+      renderHomeProducts();
+      renderShopCatalog();
+    }
+
+    function scrollToAndHighlight(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('highlight-pulse');
+      void el.offsetWidth;
+      el.classList.add('highlight-pulse');
+    }
+
+    function focusCheckout() {
+      scrollToAndHighlight('checkout-section');
+      setTimeout(() => {
+        const nameInput = document.getElementById('checkout-name');
+        if (nameInput) nameInput.focus();
+      }, 300);
+    }
+
+    function toggleOnlinePaymentBadge(method) {
+      const drawer = document.getElementById('online-payment-drawer');
+      if (!drawer) return;
+      if (method === 'Online Payment') {
+        drawer.classList.remove('hidden');
+        renderBankSelector();
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function handlePlaceOrder(event) {
+      event.preventDefault();
+      const errorBox = document.getElementById('checkout-error');
+      const name = document.getElementById('checkout-name').value.trim();
+      const phone = document.getElementById('checkout-phone').value.trim();
+      const address = document.getElementById('checkout-address').value.trim();
+      const paymentEl = document.querySelector('input[name="paymentMethod"]:checked');
+      const paymentMethod = paymentEl ? paymentEl.value : 'Cash on Delivery';
+
+      if (cart.length === 0) {
+        errorBox.textContent = 'Your shopping cart is empty. Please add at least one product before placing an order.';
+        errorBox.classList.remove('hidden');
+        scrollToAndHighlight('products-section');
+        return;
+      }
+
+      if (!name || !phone || !address) {
+        errorBox.textContent = 'Please fill in your Full Name, Phone Number, and Delivery Address.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      let selectedBank = null;
+      let payerAccountNumber = '';
+      let referenceNumber = '';
+
+      if (paymentMethod === 'Online Payment') {
+        selectedBank = PAYMENT_BANKS.find(b => b.id === selectedBankId) || null;
+        payerAccountNumber = document.getElementById('payment-account-number').value.trim();
+        referenceNumber = document.getElementById('payment-reference-number').value.trim();
+
+        if (!selectedBank) {
+          errorBox.textContent = 'Please choose a Bank or E-Wallet account (BDO, BPI, Metrobank, UnionBank, GCash, or Maya) for Online Payment.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+
+        const digitsOnly = payerAccountNumber.replace(/\D/g, '');
+        if (!payerAccountNumber || digitsOnly.length < 7) {
+          errorBox.textContent = `Please enter a valid ${selectedBank.name} account or mobile number (at least 7 digits) to pay from.`;
+          errorBox.classList.remove('hidden');
+          document.getElementById('payment-account-number').focus();
+          return;
+        }
+      }
+
+      errorBox.classList.add('hidden');
+
+      const orderNum = 'PP-' + Math.floor(1000 + Math.random() * 9000);
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const createdAt = new Date().toLocaleString('en-PH', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      const newOrder = {
+        id: orderNum,
+        createdAt,
+        customerName: name,
+        phone,
+        address,
+        paymentMethod,
+        bankName: selectedBank ? selectedBank.name : null,
+        bankShort: selectedBank ? selectedBank.short : null,
+        payerAccountNumber: payerAccountNumber || null,
+        referenceNumber: referenceNumber || null,
+        items: cart.map(item => ({ ...item })),
+        total,
+        status: 'to-ship',
+        review: null,
+        returnInfo: null
+      };
+
+      orders.unshift(newOrder);
+      saveOrdersToStorage();
+      activeOrderTab = 'to-ship';
+      renderOrdersPage();
+
+      document.getElementById('receipt-order-id').textContent = `#${orderNum}`;
+      document.getElementById('receipt-name').textContent = name;
+      document.getElementById('receipt-phone').textContent = phone;
+      document.getElementById('receipt-address').textContent = address;
+      document.getElementById('receipt-payment').textContent = paymentMethod;
+      document.getElementById('receipt-total').textContent = formatPeso(total);
+
+      const bankRow = document.getElementById('receipt-bank-row');
+      const refLine = document.getElementById('receipt-ref-line');
+      if (selectedBank) {
+        bankRow.classList.remove('hidden');
+        document.getElementById('receipt-bank-name').textContent = selectedBank.name;
+        document.getElementById('receipt-bank-account').textContent = maskAccountNumber(payerAccountNumber);
+        if (referenceNumber) {
+          refLine.classList.remove('hidden');
+          document.getElementById('receipt-ref-num').textContent = referenceNumber;
+        } else {
+          refLine.classList.add('hidden');
+        }
+      } else {
+        bankRow.classList.add('hidden');
+        refLine.classList.add('hidden');
+      }
+
+      document.getElementById('receipt-items').innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-gray-800">${item.qty}x ${item.name}</span>
+          <span class="font-extrabold text-gray-900">${formatPeso(item.price * item.qty)}</span>
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      cart = [];
+      selectedBankId = null;
+      renderCart();
+      document.getElementById('checkout-form').reset();
+      document.getElementById('merchant-account-info').classList.add('hidden');
+      toggleOnlinePaymentBadge('Cash on Delivery');
+      showToast(`Order #${orderNum} placed! Track it in Orders.`);
+    }
+
+    function goToOrdersFromModal() {
+      closeOrderModal();
+      activeOrderTab = 'to-ship';
+      renderOrdersPage();
+      navigateTo('orders');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setOrderTab(statusKey) {
+      activeOrderTab = statusKey;
+      renderOrdersPage();
+    }
+
+    function updateOrderTabBadges() {
+      const counts = {
+        'to-ship': orders.filter(o => o.status === 'to-ship').length,
+        'to-receive': orders.filter(o => o.status === 'to-receive').length,
+        'to-review': orders.filter(o => o.status === 'to-review').length,
+        'return': orders.filter(o => o.status === 'return').length
+      };
+
+      const totalOrdersBadge = document.getElementById('nav-orders-badge');
+      if (totalOrdersBadge) {
+        totalOrdersBadge.textContent = orders.length;
+      }
+
+      Object.keys(counts).forEach(key => {
+        const badge = document.getElementById(`tab-count-${key}`);
+        if (badge) badge.textContent = counts[key];
+      });
+
+      document.querySelectorAll('.order-tab-btn').forEach(btn => {
+        const key = btn.getAttribute('data-status');
+        const badge = document.getElementById(`tab-count-${key}`);
+        if (key === activeOrderTab) {
+          btn.classList.add('bg-[#6EE755]', 'shadow-[0_3px_0_0_#111827]');
+          btn.classList.remove('bg-white', 'hover:bg-gray-50');
+          if (badge) {
+            badge.classList.add('bg-gray-900', 'text-[#6EE755]');
+            badge.classList.remove('bg-gray-200', 'text-gray-900');
+          }
+        } else {
+          btn.classList.remove('bg-[#6EE755]', 'shadow-[0_3px_0_0_#111827]');
+          btn.classList.add('bg-white', 'hover:bg-gray-50');
+          if (badge) {
+            badge.classList.remove('bg-gray-900', 'text-[#6EE755]');
+            badge.classList.add('bg-gray-200', 'text-gray-900');
+          }
+        }
+      });
+    }
+
+    function renderTrackingTimeline(status) {
+      if (status === 'return') {
+        return `
+          <div class="my-3 p-3 rounded-xl bg-amber-50 border border-amber-300">
+            <div class="flex items-center justify-between text-[11px] font-extrabold text-amber-900 mb-1.5">
+              <span>1. Return Requested</span>
+              <span>2. Courier Pickup</span>
+              <span>3. Refund / Exchange</span>
+            </div>
+            <div class="w-full h-2 bg-amber-200 rounded-full overflow-hidden">
+              <div class="w-2/3 h-full bg-amber-500 rounded-full"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      const stepIndex = status === 'to-ship' ? 1 : status === 'to-receive' ? 2 : 3;
+      const steps = [
+        { num: 1, label: 'Order Placed & Packed' },
+        { num: 2, label: 'In Transit to Courier' },
+        { num: 3, label: 'Delivered & Ready to Review' }
+      ];
+
+      return `
+        <div class="my-3 p-3 rounded-xl bg-gray-50 border border-gray-200">
+          <div class="grid grid-cols-3 gap-2 text-center">
+            ${steps.map(s => {
+              const active = s.num <= stepIndex;
+              return `
+                <div class="flex flex-col items-center">
+                  <div class="w-6 h-6 rounded-full border-2 border-gray-900 flex items-center justify-center text-xs font-extrabold ${
+                    active ? 'bg-[#6EE755] text-gray-900' : 'bg-white text-gray-400'
+                  }">
+                    ${active ? '✓' : s.num}
+                  </div>
+                  <span class="text-[10px] sm:text-xs font-extrabold mt-1 ${active ? 'text-gray-900' : 'text-gray-400'}">
+                    ${s.label}
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOrdersPage() {
+      updateOrderTabBadges();
+      const container = document.getElementById('orders-list-container');
+      if (!container) return;
+
+      const filteredOrders = orders.filter(o => o.status === activeOrderTab);
+
+      const emptyLabels = {
+        'to-ship': { title: 'No orders waiting to ship', desc: 'Place an order at Checkout on the Home page to see it packed here.' },
+        'to-receive': { title: 'No parcels currently in transit', desc: 'Once an order is dispatched from "To Ship", you can track its delivery here.' },
+        'to-review': { title: 'No delivered orders waiting for review', desc: 'Mark an order as received in "To Receive" to rate your pickleball gear.' },
+        'return': { title: 'No return or refund requests', desc: 'Need a different paddle weight or replacement? Request a return from an active order.' }
+      };
+
+      if (filteredOrders.length === 0) {
+        const info = emptyLabels[activeOrderTab];
+        container.innerHTML = `
+          <div class="bento-card p-10 text-center flex flex-col items-center justify-center bg-white">
+            <div class="w-14 h-14 rounded-2xl bg-gray-100 border-2 border-gray-900 flex items-center justify-center text-2xl mb-3">
+              🏓
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-gray-900">${info.title}</h3>
+            <p class="text-xs sm:text-sm font-semibold text-gray-500 max-w-md mt-1 mb-4">${info.desc}</p>
+            <button type="button" onclick="navigateTo('home')" class="btn-lime px-5 py-2.5 rounded-xl font-display font-extrabold text-sm text-gray-900 cursor-pointer">
+              Go to Store & Checkout →
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredOrders.map(order => {
+        const statusMeta = {
+          'to-ship': { badge: 'Preparing Shipment', badgeClass: 'bg-blue-100 text-blue-900 border-blue-400' },
+          'to-receive': { badge: 'Out for Delivery', badgeClass: 'bg-[#6EE755]/40 text-gray-900 border-gray-900' },
+          'to-review': { badge: order.review ? 'Reviewed ✓' : 'Delivered • Rate Gear', badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-400' },
+          'return': { badge: 'Return Requested — Courier Pickup Scheduled', badgeClass: 'bg-amber-100 text-amber-900 border-amber-400' }
+        }[order.status];
+
+        const paymentDetailHtml = order.paymentMethod === 'Online Payment' && order.bankName
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-gray-900 text-[#6EE755] text-[11px] font-extrabold">
+               ${escapeHtml(order.bankName)} • ${escapeHtml(maskAccountNumber(order.payerAccountNumber))}${order.referenceNumber ? ' • Ref: ' + escapeHtml(order.referenceNumber) : ''}
+             </span>`
+          : `<span class="inline-flex items-center px-2 py-0.5 rounded bg-gray-100 border border-gray-300 text-gray-800 text-[11px] font-extrabold">
+               Cash on Delivery
+             </span>`;
+
+        let actionAreaHtml = '';
+        if (order.status === 'to-ship') {
+          actionAreaHtml = `
+            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-gray-200">
+              <button type="button" onclick="openReturnModal('${order.id}')"
+                class="px-3.5 py-2 rounded-xl border-2 border-gray-900 bg-white hover:bg-red-50 hover:text-red-700 font-display font-extrabold text-xs text-gray-900 cursor-pointer">
+                Cancel / Request Return
+              </button>
+              <button type="button" onclick="advanceOrderStatus('${order.id}', 'to-receive')"
+                class="btn-lime px-4 py-2 rounded-xl font-display font-extrabold text-xs sm:text-sm text-gray-900 cursor-pointer">
+                Simulate Courier Pickup (Mark To Receive) →
+              </button>
+            </div>
+          `;
+        } else if (order.status === 'to-receive') {
+          actionAreaHtml = `
+            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-gray-200">
+              <button type="button" onclick="openReturnModal('${order.id}')"
+                class="px-3.5 py-2 rounded-xl border-2 border-gray-900 bg-white hover:bg-amber-50 font-display font-extrabold text-xs text-gray-900 cursor-pointer">
+                Request Return
+              </button>
+              <button type="button" onclick="advanceOrderStatus('${order.id}', 'to-review')"
+                class="btn-lime px-4 py-2 rounded-xl font-display font-extrabold text-xs sm:text-sm text-gray-900 cursor-pointer">
+                Confirm Order Received (Move to To Review) ✓
+              </button>
+            </div>
+          `;
+        } else if (order.status === 'to-review') {
+          const currentStars = draftRatings[order.id] || 5;
+          if (order.review) {
+            actionAreaHtml = `
+              <div class="pt-3 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50/70 p-3 rounded-xl">
+                <div>
+                  <div class="text-xs font-extrabold text-emerald-900">
+                    Your Rating: ${'★'.repeat(order.review.stars)}${'☆'.repeat(5 - order.review.stars)} (${order.review.stars}/5)
+                  </div>
+                  <p class="text-xs font-semibold text-gray-700 mt-0.5">"${escapeHtml(order.review.comment)}"</p>
+                </div>
+                <button type="button" onclick="openReturnModal('${order.id}')"
+                  class="px-3 py-1.5 rounded-lg border border-gray-900 bg-white hover:bg-amber-50 font-extrabold text-xs text-gray-900 self-start sm:self-center cursor-pointer">
+                  Request Return
+                </button>
+              </div>
+            `;
+          } else {
+            actionAreaHtml = `
+              <div class="pt-3 border-t border-gray-200 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-gray-900">Rate Your Gear:</span>
+                  <div class="flex items-center gap-1">
+                    ${[1, 2, 3, 4, 5].map(star => `
+                      <button type="button" onclick="setDraftRating('${order.id}', ${star})"
+                        class="w-7 h-7 rounded-lg border border-gray-900 font-extrabold text-sm cursor-pointer ${
+                          star <= currentStars ? 'bg-[#6EE755] text-gray-900' : 'bg-white text-gray-400'
+                        }">★</button>
+                    `).join('')}
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="review-input-${order.id}" type="text" placeholder="Share how the paddle feels on court..."
+                    class="flex-1 px-3 py-2 text-xs font-semibold bg-gray-50 border-2 border-gray-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6EE755]" />
+                  <button type="button" onclick="submitOrderReview('${order.id}')"
+                    class="btn-lime px-4 py-2 rounded-xl font-display font-extrabold text-xs text-gray-900 cursor-pointer">
+                    Submit Review
+                  </button>
+                  <button type="button" onclick="openReturnModal('${order.id}')"
+                    class="px-3 py-2 rounded-xl border-2 border-gray-900 bg-white hover:bg-amber-50 font-display font-extrabold text-xs text-gray-900 cursor-pointer">
+                    Request Return
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+        } else if (order.status === 'return') {
+          const rInfo = order.returnInfo || { reason: 'Customer Return Request', notes: '', requestedAt: order.createdAt };
+          actionAreaHtml = `
+            <div class="pt-3 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50 p-3 rounded-xl text-xs">
+              <div>
+                <p class="font-extrabold text-amber-950">Return Reason: ${escapeHtml(rInfo.reason)}</p>
+                ${rInfo.notes ? `<p class="text-amber-800 font-semibold mt-0.5">Note: "${escapeHtml(rInfo.notes)}"</p>` : ''}
+                <p class="text-[11px] font-bold text-amber-700 mt-1">Return Requested — Courier Pickup Scheduled • Refund to ${order.bankName ? escapeHtml(order.bankName) : 'Original Payment Method'}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-300 border border-gray-900 font-extrabold text-gray-900 self-start sm:self-center">
+                Return Active
+              </span>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="bento-card p-5 sm:p-6 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-200">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-display font-extrabold text-base sm:text-lg text-gray-900">#${escapeHtml(order.id)}</span>
+                <span class="text-xs font-bold text-gray-500">${escapeHtml(order.createdAt)}</span>
+                ${paymentDetailHtml}
+              </div>
+              <span class="px-3 py-1 rounded-full border text-xs font-extrabold ${statusMeta.badgeClass}">
+                ${statusMeta.badge}
+              </span>
+            </div>
+
+            ${renderTrackingTimeline(order.status)}
+
+            <div class="divide-y divide-gray-100">
+              ${order.items.map(item => `
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-12 h-12 rounded-xl bg-white border border-gray-300 p-1 flex-shrink-0 flex items-center justify-center">
+                      <img src="${item.image}" alt="${escapeHtml(item.name)}" onerror="this.src='${item.fallback}'" class="w-full h-full object-contain" />
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="font-display font-extrabold text-sm text-gray-900 truncate">${escapeHtml(item.name)}</h4>
+                      <p class="text-xs font-bold text-gray-500">Qty: ${item.qty} × ${formatPeso(item.price)}</p>
+                    </div>
+                  </div>
+                  <span class="font-display font-extrabold text-sm text-gray-900 flex-shrink-0">
+                    ${formatPeso(item.price * item.qty)}
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div class="text-gray-600 font-semibold">
+                <span class="font-extrabold text-gray-900">Deliver to:</span> ${escapeHtml(order.customerName)} (${escapeHtml(order.phone)}) — ${escapeHtml(order.address)}
+              </div>
+              <div class="flex items-center gap-2 self-end sm:self-center">
+                <span class="font-bold text-gray-600">Order Total:</span>
+                <span class="font-display font-extrabold text-lg text-green-600">${formatPeso(order.total)}</span>
+              </div>
+            </div>
+
+            <div class="mt-3">
+              ${actionAreaHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function advanceOrderStatus(orderId, nextStatus) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = nextStatus;
+      saveOrdersToStorage();
+      activeOrderTab = nextStatus;
+      renderOrdersPage();
+      const labels = {
+        'to-receive': 'Courier pickup confirmed! Moved to To Receive',
+        'to-review': 'Parcel confirmed received! Moved to To Review'
+      };
+      showToast(labels[nextStatus] || 'Order status updated');
+    }
+
+    function setDraftRating(orderId, stars) {
+      draftRatings[orderId] = stars;
+      renderOrdersPage();
+    }
+
+    function submitOrderReview(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      const input = document.getElementById(`review-input-${orderId}`);
+      const comment = input && input.value.trim() ? input.value.trim() : 'Great spin, solid control, and fast delivery!';
+      const stars = draftRatings[orderId] || 5;
+
+      order.review = {
+        stars,
+        comment,
+        submittedAt: new Date().toLocaleDateString('en-PH')
+      };
+      saveOrdersToStorage();
+      renderOrdersPage();
+      showToast(`Thank you! ${stars}-star review saved.`);
+    }
+
+    function openReturnModal(orderId) {
+      document.getElementById('return-target-order-id').value = orderId;
+      document.getElementById('return-modal-order-id').textContent = `#${orderId}`;
+      document.getElementById('return-notes-input').value = '';
+      const modal = document.getElementById('return-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReturnModal() {
+      const modal = document.getElementById('return-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitReturnRequest(event) {
+      event.preventDefault();
+      const orderId = document.getElementById('return-target-order-id').value;
+      const reason = document.getElementById('return-reason-select').value;
+      const notes = document.getElementById('return-notes-input').value.trim();
+
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+
+      order.status = 'return';
+      order.returnInfo = {
+        reason,
+        notes,
+        requestedAt: new Date().toLocaleString('en-PH')
+      };
+
+      saveOrdersToStorage();
+      closeReturnModal();
+      activeOrderTab = 'return';
+      renderOrdersPage();
+      showToast(`Return requested for #${orderId}`);
+    }
+
+    async function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const contactInfo = document.getElementById('contact-email').value.trim();
+      const topic = document.getElementById('contact-topic').value;
+      const message = document.getElementById('contact-message').value.trim();
+      const feedback = document.getElementById('contact-feedback');
+      const submitBtn = event.target.querySelector('button[type="submit"]');
+
+      if (!name || !contactInfo || !message) {
+        feedback.textContent = 'Please complete your Name, Email/Phone, and Message before sending.';
+        feedback.className = 'text-xs font-extrabold px-3.5 py-2.5 rounded-xl border bg-red-50 border-red-300 text-red-700';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+        feedback.textContent = 'Add your Web3Forms access key in WEB3FORMS_ACCESS_KEY before sending messages.';
+        feedback.className = 'text-xs font-extrabold px-3.5 py-2.5 rounded-xl border bg-red-50 border-red-300 text-red-700';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        const payload = {
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `PICKLEPRO Inquiry: ${topic} — from ${name}`,
+          from_name: name,
+          customer_contact: contactInfo,
+          topic: topic,
+          message: message
+        };
+
+        if (contactInfo.includes('@')) {
+          payload.email = contactInfo;
+        }
+
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'Failed to send message.');
+        }
+
+        feedback.textContent = `Thank you, ${name}! Your message has been sent to ${STORE_OWNER_EMAIL}.`;
+        feedback.className = 'text-xs font-extrabold px-3.5 py-2.5 rounded-xl border bg-green-50 border-green-500 text-green-800';
+        feedback.classList.remove('hidden');
+        document.getElementById('contact-page-form').reset();
+        showToast('Message sent to your email!');
+      } catch (err) {
+        feedback.textContent = `Could not send automatically (${err.message}). Please check your Web3Forms access key and try again.`;
+        feedback.className = 'text-xs font-extrabold px-3.5 py-2.5 rounded-xl border bg-red-50 border-red-300 text-red-700';
+        feedback.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-gray-900 text-white border-2 border-[#6EE755] px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0';
+      toast.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-[#6EE755]"></span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    window.addEventListener('resize', () => updateNavIndicator(currentPage));
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadOrdersFromStorage();
+      renderHomeProducts();
+      renderShopCatalog();
+      renderCart();
+      renderBankSelector();
+      renderOrdersPage();
+      requestAnimationFrame(() => updateNavIndicator('home'));
+    });
+  </script>
+</body>
+</html>
